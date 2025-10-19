@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Realisaties | BR Interieur</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="Pictures/logo.png" type="image/png">
+  <style>
+    /* ALGEMEEN */
+body {
+  font-family: "Raleway", sans-serif;
+  margin: 0;
+  color: #212529;
+  background: #1a1a1a;
+}
+h1, h2, h3 {
+  margin-bottom: 10px;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* HEADER */
+.header {
+  background: #111;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 5%;
+}
+.header img {
+  height: 60px;
+}
+.nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+.nav a {
+  color: white;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+.nav a.active,
+.nav a:hover {
+  color: #cb9f50;
+}
+.nav .btn {
+  border: 1px solid #cb9f50;
+  padding: 8px 16px;
+  color: #cb9f50;
+}
+.nav .btn:hover {
+  background: #cb9f50;
+  color: white;
+}
+
+/* INTRO */
+.intro {
+  background-color: #1a1a1a; /* Achtergrondkleur */
+  color: #ffffff; /* Tekstkleur (optioneel, wit voor contrast) */
+  padding: 2rem; /* Voeg wat ruimte toe binnen de sectie */
+}
+.intro {
+  display: flex; 
+  flex-wrap: wrap; 
+  justify-content: space-between; 
+  align-items: flex-start; 
+  text-align: left; 
+  gap: 2rem; 
+}
+.intro-contact {
+  flex: 1 1 25%; 
+  color: white; 
+}
+.intro-contact .contact-item {
+  display: flex; 
+  align-items: center; 
+  margin-bottom: 1rem; 
+  gap: 0.5rem; 
+}
+.intro-text {
+  flex: 1 1 65%; 
+  color: white; 
+}
+.intro h1 {
+  text-align: left;
+}
+
+/* REALISATIES */
+.realisaties {
+  padding: 60px 10%;
+  background: #1a1a1a;
+  text-align: center;
+}
+.realisaties h2 {
+  color: white;
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+.card {
+  width: 300px;
+  height: 300px;
+  position: relative;
+}
+.card-image {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: background 0.3s ease;
+}
+.overlay:hover {
+  background: rgba(0,0,0,0.3);
+}
+.overlay-text {
+  color: white;
+  text-align: center;
+  margin-bottom: 20px;
+}
+.overlay-text h3 {
+  font-size: 1.2rem;
+}
+.overlay-text p {
+  font-size: 0.9rem;
+}
+/* GALERIJ STYLING */
+
+/* GALERIJ STYLING */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.card {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+.overlay-text {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.card {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.overlay:hover {
+  opacity: 1;
+}
+
+.overlay-text {
+  color: #fff;
+  text-align: center;
+}
+/* Zorg ervoor dat de tekst in intro-text links uitgelijnd is */
+.intro-text {
+  text-align: left; /* Tekst links uitlijnen */
+  margin: 0 auto; /* Optioneel: centreren van de container zelf */
+  max-width: 800px; /* Optioneel: breedte beperken voor betere leesbaarheid */
+  line-height: 1.6; /* Regelhoogte voor betere leesbaarheid */
+  color: #b8b5b5; /* Tekstkleur */
+}
+
+.intro-text h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #000000; /* Zwarte kleur voor de titel */
+}
+
+.intro-text p {
+  margin-bottom: 1rem;
+}
+
+/* Intro-text met verticale lijn */
+.intro-text {
+  text-align: left; /* Tekst links uitlijnen */
+  margin: 0 auto; /* Optioneel: centreren van de container zelf */
+  max-width: 800px; /* Optioneel: breedte beperken voor betere leesbaarheid */
+  line-height: 1.6; /* Regelhoogte voor betere leesbaarheid */
+  color: #b8b5b5; /* Tekstkleur */
+  border-left: 4px solid #cb9f50; /* Verticale lijn aan de linkerkant */
+  padding-left: 1rem; /* Ruimte tussen de lijn en de tekst */
+}
+
+.intro-text h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #646363; /* Zwarte kleur voor de titel */
+}
+
+.intro-text p {
+  margin-bottom: 1rem;
+}
+.feature-card{
+    border: 2px solid #cb9f50; /* Gouden rand */
+
+}
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="logo">
+      <a href="index.html">
+        <img src="Pictures/logo.png" alt="BR Interieur Logo">
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Schrijnwerken</a></li>
+      <li class="dropdown">
+        <a href="#trappen">Trappen</a>
+        <ul class="dropdown-content">
+          <li><a href="trapmodellen.html">Trapmodellen</a></li>
+          <li><a href="persoonlijkaanpak.html">Persoonlijke aanpak</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#deuren">Deuren</a>
+        <ul class="dropdown-content">
+          <li><a href="brandweerdeuren.html">Brandwerende deuren</a></li>
+          <li><a href="binnendeuren.html">Binnendeuren</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#maatwerk">Maatwerk</a>
+        <ul class="dropdown-content">
+          <li><a href="nieuwbouwrenovatie.html">Nieuwbouw- en renovatie</a></li>
+        </ul>
+      </li>
+      <!-- Voeg de knoppen toe aan de lijst -->
+      <li><a href="realisaties.html" class="btn-outline">Realisaties</a></li>
+      <li><a href="contact.html" class="btn-outline">Contacteer ons</a></li>
+    </ul>
+    <!-- Hamburger Menu -->
+    <div class="hamburger-menu" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+  <!-- INTRO -->
+  <section class="intro">
+
+  </section>
+
+<!-- GALERIJ -->
+<section class="realisaties">
+    <div class="intro-text">
+        <h1>Onze prestaties</h1>
+        <p>
+          Bij BR Interieur hebben we tal van projecten gerealiseerd in <b>schrijnwerken, trappen, deuren en maatwerk in Zedelgem, Brugge, Oostkamp</b>.
+        </p>
+        <p>
+          Onze werken omvatten het vervaardigen van op maat gemaakte deuren, trappen en diverse schrijnwerkprojecten, evenals complete interieurinrichtingen.
+          Ontdek onze projecten in maatwerk, interieurafwerking en de installatie van hoogwaardige schrijnwerken voor zowel residentiële als commerciële panden.
+        </p>
+      </div>
+      <br>
+    <h2>Realisaties</h2>
+    <div class="gallery">
+      <!-- Afbeelding 1 -->
+      <div class="card">
+        <div class="card-image" style="background-image: url('Pictures/media-libraryGKHSbd.png');">
+          <div class="overlay-text">
+            <h3>Trapbekleding</h3>
+          </div>
+        </div>
+      </div>
+      <!-- Afbeelding 2 -->
+      <div class="card">
+        <div class="card-image" style="background-image: url('Pictures/media-library7BEwDi.png_media-library7BEwDi-medium.jpg');">
+          <div class="overlay-text">
+            <h3>Trapbekleding</h3>
+          </div>
+        </div>
+      </div>
+      <!-- Afbeelding 3 -->
+      <div class="card">
+        <div class="card-image" style="background-image: url('Pictures/media-library2LW777.jpeg');">
+          <div class="overlay-text">
+            <h3>Trapbekleding</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="features">
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature">
+          <img src="Pictures/icon-schrijnwerken.png" alt="Schrijnwerk">
+          <p>Schrijnwerk</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature">
+          <img src="Pictures/icoon-oogvoordetail-klein.png" alt="Oog voor detail">
+          <p>Oog voor detail</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature">
+          <img src="Pictures/icon-eigenatelier.png" alt="Eigen atelier">
+          <p>Eigen atelier</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature">
+          <img src="Pictures/icon-maatwerk.png" alt="Maatwerk">
+          <p>Maatwerk</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature">
+          <img src="Pictures/icon-hogeafwerkingsgraad.png" alt="Hoge afwerkingsgraad">
+          <p>Hoge afwerkingsgraad</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- FOOTER -->
+  <footer class="footer" id="contact">
+    <div class="footer-grid">
+      <div>
+        <h3>BR Interieur</h3>
+        <p>
+          Neem voor <b>meubels op maat</b> contact op met specialisten. 
+          Wij leveren <b>trappen, keukens en kasten</b> voor nieuwbouw en renovatie. 
+          Actief in Lummen, Hasselt, Sint-Truiden, Diest, Mol en Lommel.
+        </p>
+        <br/>
+        <a href="contact.html" class="btn-outline">Contacteer ons</a>
+      </div>
+      <div>
+        <h3>Onze diensten</h3>
+        <ul>
+          <li>Schrijnwerken</li>
+          <li>Trappen op maat</li>
+          <li>Brandwerende deuren</li>
+          <li>Binnendeuren</li>
+          <li>Kasten op maat</li>
+          <li>Tafels op maat</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contactgegevens</h3>
+        <p class="contact-item">
+          <img src="Pictures/user-icoon.png" alt="User Icon" class="footer-icon">
+          <span>Rachid Benmouh</span>
+        </p>
+        <p class="contact-item">
+          <img src="Pictures/mail.png" alt="Email Icon" class="footer-icon">
+          <a href="mailto:info@brinterieur.be">info@brinterieur.be</a>
+        </p>
+        <p class="contact-item">
+          <img src="Pictures/phone.png" alt="Phone Icon" class="footer-icon">
+          <span>013 86 07 26</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
