@@ -3,16 +3,16 @@
    Palet: warm crème, diep houtbruin/zwart, goud accent
    ========================================================== */
 :root {
-  --ink: #17130e;
-  --ink-2: #221c15;
-  --cream: #f7f2ea;
-  --sand: #ece3d3;
-  --gold: #c19a4f;
+  --ink: #1c130c;
+  --ink-2: #2b1d12;
+  --cream: #f6eee2;
+  --sand: #e8dac3;
+  --gold: #c9a05a;
   --gold-dark: #9c7a36;
   --text: #3b342b;
   --muted: #7b7163;
   --radius: 14px;
-  --shadow: 0 18px 50px -22px rgba(23, 19, 14, .45);
+  --shadow: 0 18px 50px -22px rgba(28, 19, 12, .45);
   --serif: 'Cormorant Garamond', 'Georgia', serif;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
@@ -63,7 +63,7 @@ b, strong { font-weight: 600; color: inherit; }
   align-items: center;
   justify-content: space-between;
   padding: 12px clamp(18px, 4vw, 56px);
-  background: rgba(23, 19, 14, .92);
+  background: rgba(28, 19, 12, .92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(193, 154, 79, .25);
 }
@@ -141,7 +141,7 @@ b, strong { font-weight: 600; color: inherit; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(100deg, rgba(23, 19, 14, .86) 0%, rgba(23, 19, 14, .55) 55%, rgba(23, 19, 14, .25) 100%);
+  background: linear-gradient(100deg, rgba(28, 19, 12, .86) 0%, rgba(28, 19, 12, .55) 55%, rgba(28, 19, 12, .25) 100%);
 }
 .hero-content { max-width: 760px; }
 .hero-content h1 { color: #fff; text-shadow: 0 2px 30px rgba(0, 0, 0, .35); }
@@ -284,7 +284,7 @@ b, strong { font-weight: 600; color: inherit; }
   height: 340px;
   object-fit: cover;
   border-radius: var(--radius);
-  box-shadow: 0 10px 30px -18px rgba(23, 19, 14, .5);
+  box-shadow: 0 10px 30px -18px rgba(28, 19, 12, .5);
   transition: transform .4s, box-shadow .4s;
 }
 .trap-grid img:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
@@ -305,7 +305,7 @@ b, strong { font-weight: 600; color: inherit; }
 .card { position: relative; height: 380px; overflow: hidden; border-radius: var(--radius); box-shadow: var(--shadow); }
 .card-image { width: 100%; height: 100%; background-size: cover; background-position: center; transition: transform .6s ease; position: relative; }
 .card:hover .card-image { transform: scale(1.06); }
-.card-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(23, 19, 14, .75), transparent 55%); }
+.card-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(28, 19, 12, .75), transparent 55%); }
 .overlay-text { position: absolute; z-index: 1; left: 22px; bottom: 18px; }
 .overlay-text h3 { margin: 0; color: #fff; font-size: 1.6rem; }
 
@@ -408,3 +408,122 @@ b, strong { font-weight: 600; color: inherit; }
 }
 
 .realisaties + .features { padding-top: clamp(50px, 6vw, 80px); }
+
+/* ==========================================================
+   EFFECTEN & HOUTSFEER
+   ========================================================== */
+:root {
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='0.004 0.45' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.85  0 0 0 0 0.62  0 0 0 0 0.35  0 0 0 0.16 -0.02'/></filter><rect width='100%' height='100%' filter='url(%23w)'/></svg>");
+  --grain-dark: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='0.004 0.45' numOctaves='3' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.22  0 0 0 0 0.1  0 0 0 0.14 -0.02'/></filter><rect width='100%' height='100%' filter='url(%23w)'/></svg>");
+  --ease: cubic-bezier(.22, .8, .24, 1);
+}
+body { animation: pageIn .7s var(--ease) both; }
+@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* houtnerf op donkere vlakken en op de crème secties */
+.footer, .features-header, .features, .extra-info { background-color: var(--ink); background-image: var(--grain); background-size: 600px 400px; }
+.navbar { background-image: var(--grain); background-color: rgba(28, 19, 12, .94); transition: padding .35s var(--ease), box-shadow .35s; }
+.navbar.scrolled { padding-top: 6px; padding-bottom: 6px; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .55); }
+.logo img { transition: height .35s var(--ease); }
+.navbar.scrolled .logo img { height: 40px; }
+.intro, .info, .aanpak-info, .trapmodellen, .realisaties, .page--contact, .map-section { position: relative; }
+.intro, .realisaties, .page--contact { background-image: var(--grain-dark); background-size: 600px 400px; background-blend-mode: multiply; background-color: var(--cream); }
+.intro::before, .realisaties::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.55), transparent 65%); pointer-events: none; }
+.intro > *, .realisaties > * { position: relative; }
+
+/* scrollvoortgang */
+.progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 200; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--gold-dark), #f0d08a, var(--gold)); }
+
+/* hero: ken-burns + entree */
+.hero, .hero-trap, .hero-aanpak, .hero-brand, .hero-binnen, .hero-nieuwbouw { background-size: 112%; animation: kenburns 22s ease-in-out infinite alternate; background-position-x: center; }
+@keyframes kenburns { from { background-size: 108%; } to { background-size: 122%; } }
+.hero-content > * { animation: rise 1s var(--ease) both; }
+.hero-content > *:nth-child(1) { animation-delay: .15s; }
+.hero-content > *:nth-child(2) { animation-delay: .35s; }
+.hero-content > *:nth-child(3) { animation-delay: .55s; }
+@keyframes rise { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: none; } }
+.hero-content p::before { transform-origin: left; animation: draw 1.2s .7s var(--ease) both; }
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hero-overlay, .hero::before { background: linear-gradient(100deg, rgba(28,19,12,.88) 0%, rgba(28,19,12,.55) 55%, rgba(28,19,12,.2) 100%); }
+.hero-content h1 strong { background: linear-gradient(100deg, var(--gold), #f3d794 45%, var(--gold)); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 6s ease-in-out infinite alternate; }
+@keyframes sheen { to { background-position: 100% 0; } }
+.scroll-hint { position: absolute; left: 50%; bottom: 26px; width: 26px; height: 42px; border: 2px solid rgba(255,255,255,.55); border-radius: 14px; transform: translateX(-50%); }
+.scroll-hint::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--gold); animation: wheel 1.8s infinite; }
+@keyframes wheel { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(14px); } }
+
+/* knoppen met glans */
+.btn, .btn-outline { position: relative; overflow: hidden; }
+.btn::after, .btn-outline::after { content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-20deg); }
+.btn:hover::after, .btn-outline:hover::after { left: 130%; transition: left .8s var(--ease); }
+.btn:hover { box-shadow: 0 12px 28px -10px rgba(201,160,90,.7); }
+
+/* scroll-reveal */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+.reveal.from-left { transform: translateX(-50px); }
+.reveal.from-right { transform: translateX(50px); }
+.reveal.zoom { transform: scale(.94); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* afbeeldingen */
+.info-image, .intro-image, .card, .trap-grid .zoomable { overflow: hidden; }
+.info-image { overflow: visible; }
+.info-image img, .intro-image img { transition: transform 1s var(--ease), box-shadow .5s; }
+.info-image:hover img, .intro-image:hover img { transform: scale(1.03); }
+.info-image::after { transition: transform .6s var(--ease); }
+.info-image:hover::after { transform: translate(-10px, -10px); }
+.intro-image { border-radius: var(--radius); }
+.intro-image img { transition: transform 1.2s var(--ease); }
+.intro-image:hover img { transform: scale(1.06); }
+.trap-grid .zoomable { border-radius: var(--radius); cursor: zoom-in; position: relative; box-shadow: 0 10px 30px -18px rgba(28,19,12,.6); }
+.trap-grid .zoomable img { border-radius: 0; box-shadow: none; transition: transform .8s var(--ease); }
+.trap-grid .zoomable:hover img { transform: scale(1.08); }
+.trap-grid .zoomable::after { content: "+"; position: absolute; right: 14px; bottom: 14px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--gold); color: var(--ink); font-size: 1.5rem; line-height: 1; opacity: 0; transform: scale(.5); transition: all .4s var(--ease); }
+.trap-grid .zoomable:hover::after { opacity: 1; transform: none; }
+.card { cursor: zoom-in; }
+.card .overlay-text { transition: transform .5s var(--ease); }
+.card:hover .overlay-text { transform: translateY(-8px); }
+.card:hover { transform: translateY(-6px); }
+.trap-grid img:hover { transform: none; }
+
+/* kenmerken */
+.feature-card { position: relative; overflow: hidden; }
+.feature-card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0%, rgba(201,160,90,.28), transparent 70%); opacity: 0; transition: opacity .5s; }
+.feature-card:hover::before { opacity: 1; }
+.feature img { transition: transform .6s var(--ease); }
+.feature-card:hover .feature img { transform: scale(1.18) rotate(-6deg); }
+
+/* diensten-lint */
+.marquee { overflow: hidden; background: var(--gold); color: var(--ink); border-block: 1px solid rgba(28,19,12,.25); padding: 16px 0; }
+.marquee-track { display: flex; width: max-content; animation: slide 36s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee span { font-family: var(--serif); font-size: 1.7rem; font-weight: 600; font-style: italic; white-space: nowrap; padding: 0 22px; }
+.marquee span::after { content: "✦"; font-style: normal; font-size: .9rem; margin-left: 44px; opacity: .6; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* navigatie-onderlijn */
+.nav-links > li > a:not(.btn-outline) { position: relative; }
+.nav-links > li > a:not(.btn-outline)::before { content: ""; position: absolute; left: 14px; right: 14px; bottom: 5px; height: 1.5px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
+.nav-links > li:hover > a:not(.btn-outline)::before { transform: scaleX(1); }
+
+/* contactkaart */
+.info-item { transition: transform .35s var(--ease); }
+.info-item:hover { transform: translateX(6px); }
+.footer li { transition: transform .3s var(--ease), color .3s; }
+.footer li:hover { transform: translateX(6px); color: var(--gold); }
+
+/* lightbox */
+.lightbox { position: fixed; inset: 0; z-index: 500; display: grid; place-items: center; padding: 30px; background: rgba(20,12,6,.92); backdrop-filter: blur(8px); opacity: 0; visibility: hidden; transition: opacity .4s, visibility .4s; cursor: zoom-out; }
+.lightbox.open { opacity: 1; visibility: visible; }
+.lightbox img { max-height: 88vh; max-width: min(1100px, 92vw); border-radius: var(--radius); box-shadow: 0 30px 80px rgba(0,0,0,.6); transform: scale(.9); transition: transform .5s var(--ease); object-fit: contain; }
+.lightbox.open img { transform: none; }
+.lightbox button { position: absolute; top: 20px; right: 24px; width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--gold); background: transparent; color: var(--gold); font-size: 1.6rem; cursor: pointer; }
+
+@media (max-width: 860px) { .marquee span { font-size: 1.3rem; } .scroll-hint { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+.trap-grid { display: flex; flex-wrap: wrap; gap: 20px; }
+.trap-grid .zoomable { flex: 1 1 210px; }
+.trap-grid .zoomable img { height: 340px; }
