@@ -3,9 +3,9 @@
    Palet: warm crème, diep houtbruin/zwart, goud accent
    ========================================================== */
 :root {
-  --ink: #1c130c;
-  --ink-2: #2b1d12;
-  --cream: #f6eee2;
+  --ink: #1f1510;
+  --ink-2: #2a1d16;
+  --cream: #f5efe6;
   --sand: #e8dac3;
   --gold: #c9a05a;
   --gold-dark: #9c7a36;
@@ -413,22 +413,19 @@ b, strong { font-weight: 600; color: inherit; }
    EFFECTEN & HOUTSFEER
    ========================================================== */
 :root {
-  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='0.004 0.45' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.85  0 0 0 0 0.62  0 0 0 0 0.35  0 0 0 0.16 -0.02'/></filter><rect width='100%' height='100%' filter='url(%23w)'/></svg>");
-  --grain-dark: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400'><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='0.004 0.45' numOctaves='3' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.22  0 0 0 0 0.1  0 0 0 0.14 -0.02'/></filter><rect width='100%' height='100%' filter='url(%23w)'/></svg>");
   --ease: cubic-bezier(.22, .8, .24, 1);
 }
 body { animation: pageIn .7s var(--ease) both; }
 @keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
 
 /* houtnerf op donkere vlakken en op de crème secties */
-.footer, .features-header, .features, .extra-info { background-color: var(--ink); background-image: var(--grain); background-size: 600px 400px; }
-.navbar { background-image: var(--grain); background-color: rgba(28, 19, 12, .94); transition: padding .35s var(--ease), box-shadow .35s; }
+.footer, .features-header, .features, .extra-info { background: var(--ink); }
+.navbar { background: rgba(28, 19, 12, .95); transition: padding .35s var(--ease), box-shadow .35s; }
 .navbar.scrolled { padding-top: 6px; padding-bottom: 6px; box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .55); }
 .logo img { transition: height .35s var(--ease); }
 .navbar.scrolled .logo img { height: 40px; }
 .intro, .info, .aanpak-info, .trapmodellen, .realisaties, .page--contact, .map-section { position: relative; }
-.intro, .realisaties, .page--contact { background-image: var(--grain-dark); background-size: 600px 400px; background-blend-mode: multiply; background-color: var(--cream); }
-.intro::before, .realisaties::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.55), transparent 65%); pointer-events: none; }
+.intro, .realisaties, .page--contact { background: var(--cream); }
 .intro > *, .realisaties > * { position: relative; }
 
 /* scrollvoortgang */
